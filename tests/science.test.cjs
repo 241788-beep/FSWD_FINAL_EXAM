@@ -110,3 +110,41 @@ for (let i = 0; i < 10; i++)
     assert.deepEqual(a.sites, b.sites);
     assert(Math.abs(a.score - b.score) < 1e-12);
   });
+test("independent direct Meridian product", () => {
+  const readings = [
+    ["Bannu"],
+    ["Dadu", -1490, 10],
+    ["Gul", -1375, 1125],
+    ["Jhelum", -240, 1240],
+    ["Kaghan"],
+  ];
+  const a = sky.hypotheses.map((h) =>
+    readings.reduce((p, [site, t, u]) => {
+      const { x, y } = sky.stations.find((s) => s.id === site);
+      const d = Math.abs(y - h.centre);
+      if (t === undefined) return p * (d < h.radius ? 0.02 : 0.98);
+      if (d >= h.radius) return p * 0.02;
+      const l = Math.sqrt((h.radius - d) * (h.radius + d));
+      return (
+        p *
+        0.98 *
+        Math.exp(
+          -(
+            (t - Math.floor(125 * (x - l) + 0.5)) ** 2 +
+            (u - Math.floor(125 * (x + l) + 0.5)) ** 2
+          ) / 80000,
+        )
+      );
+    }, h.weight),
+  );
+  const result = view(require("../data/meridian.json").reduce(act, opening()));
+  const total = a.reduce((n, v) => n + v, 0);
+  a.forEach((v, i) =>
+    assert(
+      Math.abs(
+        v / total -
+          result.posterior.find((h) => h.id === sky.hypotheses[i].id).p,
+      ) < 1e-12,
+    ),
+  );
+});

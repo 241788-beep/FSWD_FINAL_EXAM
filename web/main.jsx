@@ -712,6 +712,72 @@ function Weather({ world }) {
     </details>
   );
 }
+function Track({ h }) {
+  const rows = h.factors,
+    span = Math.max(
+      1,
+      ...rows
+        .flatMap((f) => [
+          ...(Array.isArray(f.corrected) ? f.corrected : []),
+          f.prediction?.start || 0,
+          f.prediction?.end || 0,
+        ])
+        .map(Math.abs),
+    ),
+    x = (t) => 370 + (245 * t) / span;
+  if (!rows.length) return null;
+  return (
+    <figure>
+      <svg
+        viewBox={"0 0 660 " + (rows.length * 34 + 40)}
+        aria-label="Network contact timeline"
+      >
+        <path d={"M370 5v" + rows.length * 34} stroke="#8294a4" />
+        {rows.map((f, i) => (
+          <g key={f.station} transform={"translate(0 " + (i * 34 + 15) + ")"}>
+            <text x="4" y="5">
+              {f.station}
+            </text>
+            {f.prediction && (
+              <line
+                x1={x(f.prediction.start)}
+                x2={x(f.prediction.end)}
+                y1="-4"
+                y2="-4"
+                stroke="#329e91"
+                strokeWidth="4"
+                strokeDasharray="6 3"
+              />
+            )}
+            {Array.isArray(f.corrected) ? (
+              <line
+                x1={x(f.corrected[0])}
+                x2={x(f.corrected[1])}
+                y1="5"
+                y2="5"
+                stroke="#ce8834"
+                strokeWidth="5"
+              />
+            ) : (
+              <text x="85" y="6">
+                {f.corrected}
+              </text>
+            )}
+          </g>
+        ))}
+        {[-span, 0, span].map((t) => (
+          <text key={t} x={x(t)} textAnchor="middle" y={rows.length * 34 + 22}>
+            {t} ms
+          </text>
+        ))}
+      </svg>
+      <figcaption>
+        Solid lines show corrected HIT intervals. Dashed lines show predicted
+        contacts for {h.id}.
+      </figcaption>
+    </figure>
+  );
+}
 function Evidence() {
   const { id, night: s, run } = useContext(Night),
     [events, list] = useState([]),
@@ -796,6 +862,7 @@ function Evidence() {
           </div>
         ))}
         <h3>Contact comparison · network ms · {h.id}</h3>
+        <Track h={h} />
         <select
           value={h.id}
           aria-label="Compare disk"

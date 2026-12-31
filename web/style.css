@@ -221,3 +221,11 @@ select:focus-visible {
     margin: 0.25rem;
   }
 }
+@media print {
+  svg text {
+    fill: black;
+  }
+  figure {
+    break-inside: avoid;
+  }
+}
