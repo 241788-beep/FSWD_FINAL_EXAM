@@ -25,9 +25,9 @@ import { randomUUID, randomBytes } from "node:crypto";
 import { hostname } from "node:os";
 import { collectDefaultMetrics, register, Histogram } from "prom-client";
 import { init, db, Ledger } from "./store";
-import { Command, Login } from "./night";
+import { release,Command, Login } from "./night";
 import { sky, chord, probability, model, search, evaluate } from "./sky";
-const secret = process.env.JWT_SECRET || randomBytes(48).toString("hex");
+const node=process.env.INSTANCE||hostname(); const secret = process.env.JWT_SECRET || randomBytes(48).toString("hex");
 if (
   process.env.DATABASE_URL &&
   (!process.env.JWT_SECRET || process.env.JWT_SECRET.length < 32)
@@ -72,7 +72,7 @@ class Session {
 class Public {
   @Get("health") async health() {
     await db.query("SELECT 1");
-    return { ok: true, node: hostname() };
+    return { ok: true, node,release };
   }
   @Get("metrics")
   @Header("Content-Type", "text/plain; version=0.0.4")
@@ -92,6 +92,7 @@ class Public {
     };
   }
 }
+function version(at?:string){if(at===undefined)return undefined;if(typeof at!=="string"||!/^\d+$/.test(at)||!Number.isSafeInteger(+at))throw new BadRequestException("Invalid version");return +at}
 @Controller("api")
 @UseGuards(Session)
 class ConsoleApi {
@@ -110,11 +111,11 @@ class ConsoleApi {
   @Get("search") solve(@Query("exclude") exclude = "") {
     return search(sky, exclude.split(","));
   }
-  @Get("compare") plans(
+  @Get("compare") async plans(@Query("campaign") id?:string,
     @Query("exclude") exclude = "",
     @Query("extra") extra = "0",
   ) {
-    return comparePlans(exclude.split(","), Number(extra));
+    return comparePlans(exclude.split(","), Number(extra),id?await this.ledger.read(id):undefined);
   }
   @Get("night/:id/review") async review(
     @Param("id") id: string,
@@ -122,25 +123,25 @@ class ConsoleApi {
     @Query("at") at?: string,
   ) {
     return review(
-      await this.ledger.read(id, at === undefined ? undefined : Number(at)),
+      await this.ledger.read(id, version(at)),
       omit,
     );
   }
-  @Get("score") score(@Query("sites") sites = "") {
-    return evaluate(sky, sites.split(","));
+  @Get("score") async score(@Query("sites") sites = "",@Query("campaign") id?:string) {
+return evaluate(id?(await this.ledger.read(id)).world:sky,sites.split(","));
   }
   @Get("night/:id") state(@Param("id") id: string, @Query("at") at?: string) {
-    return this.ledger.read(id, at === undefined ? undefined : Number(at));
+    return this.ledger.read(id, version(at));
   }
-  @Get("night/:id/events") events(@Param("id") id: string) {
-    return this.ledger.events(id);
+  @Get("night/:id/events") async events(@Param("id") id: string,@Query("at") at?:string) {if(at!==undefined)await this.ledger.read(id,version(at));
+    return this.ledger.events(id,version(at));
   }
   @Post("night/:id") command(
     @Param("id") id: string,
     @Body() c: Command,
     @Req() req: Request & { actor: string },
   ) {
-    return this.ledger.apply(id, c, req.actor);
+    return this.ledger.apply(id,c,req.actor,String(req.res?.getHeader("X-Request-Id")));
   }
 }
 @Module({ controllers: [Public, ConsoleApi], providers: [Session, Ledger] })
@@ -159,7 +160,7 @@ async function main() {
     const request = randomUUID(),
       stop = latency.startTimer();
     res.setHeader("X-Request-Id", request);
-    res.setHeader("X-Node", hostname());
+    res.setHeader("X-Node", node);
     res.on("finish", () => {
       const seconds = stop({
         method: req.method,
@@ -168,7 +169,7 @@ async function main() {
       console.log(
         JSON.stringify({
           request,
-          node: hostname(),
+          node,release,
           method: req.method,
           path: req.path,
           status: res.statusCode,
@@ -178,6 +179,7 @@ async function main() {
     });
     next();
   });
+  app.use((req:Request,res:Response,next:NextFunction)=>{if(req.path.startsWith("/api/"))res.setHeader("Cache-Control","no-store");next()})
   app.use(files("public"));
   await app.listen(
     Number(process.env.PORT || 3000),
