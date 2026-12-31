@@ -1,0 +1,40 @@
+{"ok":true,"node":"east","release":"umbra-2.1"}meridian 1 Draft 
+meridian 2 Live 
+meridian 3 Live Bannu
+meridian 4 Live Dadu
+meridian 5 Live Gul
+meridian 6 Live Jhelum
+meridian 7 Live Kaghan
+meridian 8 Live Gul
+meridian 9 Sealed 
+{
+  id: 'trial-1798705751678',
+  phase: 'Sealed',
+  entries: 8,
+  sites: [ 'Bannu', 'Chitral', 'Dadu', 'Jhelum', 'Kaghan' ]
+}
+cold 9 5.718474000000015 [ 'umbra_cache_reads_total{result="miss"} 3' ]
+warm 9 2.964211000000006 [
+  'umbra_cache_reads_total{result="miss"} 3',
+  'umbra_cache_reads_total{result="hit"} 1'
+]
+Redis stopped
+Race [ [ 'east', 201 ], [ 'east', 409 ] ]
+read east 2.9124040000000093
+read east 2.3276749999999993
+PASS authentication, authorization, payload, replay, history and key conflict
+PASS unrelated lock and bounded contention
+Index Scan using history_cv on history  (cost=0.42..8.44 rows=1 width=254) (actual time=0.024..0.024 rows=1.00 loops=1)
+  Index Cond: ((campaign = 'c456'::text) AND (version = 14))
+  Index Searches: 1
+  Buffers: local read=4
+Planning:
+  Buffers: shared hit=24, local read=1
+Planning Time: 0.102 ms
+Execution Time: 0.036 ms
+{
+  id: 'trial-1798705753976',
+  phase: 'Sealed',
+  entries: 8,
+  sites: [ 'Bannu', 'Chitral', 'Dadu', 'Jhelum', 'Kaghan' ]
+}

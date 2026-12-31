@@ -1,0 +1,126 @@
+{"ok":true,"node":"east","release":"umbra-2.1"}meridian 1 Draft 
+meridian 2 Live 
+meridian 3 Live Bannu
+meridian 4 Live Dadu
+meridian 5 Live Gul
+meridian 6 Live Jhelum
+meridian 7 Live Kaghan
+meridian 8 Live Gul
+meridian 9 Sealed 
+{
+  id: 'trial-1798705657053',
+  phase: 'Sealed',
+  entries: 8,
+  sites: [ 'Bannu', 'Chitral', 'Dadu', 'Jhelum', 'Kaghan' ]
+}
+Race [ [ 'east', 201 ], [ 'west', 409 ] ]
+read east 4.2831099999999935
+read west 5.358230999999989
+PASS authentication, authorization, payload, replay, history and key conflict
+PASS unrelated lock and bounded contention
+Index Scan using history_cv on history  (cost=0.42..8.44 rows=1 width=254) (actual time=0.022..0.023 rows=1.00 loops=1)
+  Index Cond: ((campaign = 'c456'::text) AND (version = 14))
+  Index Searches: 1
+  Buffers: local read=4
+Planning:
+  Buffers: shared hit=24, local read=1
+Planning Time: 0.105 ms
+Execution Time: 0.035 ms
+Prometheus Server is Ready.
+PASS director saved and locked one site
+PASS observer polling, reload and signed contacts at 390px
+PASS analyst history pinned, current publication and cloud preview
+{
+  "database": "ok",
+  "version": "12.1.0",
+  "commit": "ccd7b6ce7ea6184b8c7eb1de044174147dd9a648"
+}{
+  cpu: 'AMD EPYC 9V74 80-Core Processor',
+  cores: 9,
+  ramGB: 10.451402752,
+  seconds: 0.693069695,
+  rps: 1442.8563349606563,
+  readP50: 7.656133000000011,
+  readP95: 27.147897000000057,
+  recorded: 125,
+  failed: 0,
+  replicas: { west: 500, east: 500 }
+}
+08:27:50.209
+{
+  cpu: 'AMD EPYC 9V74 80-Core Processor',
+  cores: 9,
+  ramGB: 10.451402752,
+  seconds: 0.8581555369999999,
+  rps: 1165.2899234279487,
+  readP50: 15.238315999999998,
+  readP95: 23.15097700000001,
+  recorded: 125,
+  failed: 0,
+  replicas: { west: 124, east: 876 }
+}
+{"status":"success","data":{"alerts":[{"labels":{"alertname":"ReplicaDown"},"annotations":{},"state":"firing","activeAt":"2026-12-31T08:27:53.617443469Z","value":"1e+00"}]}}08:28:11.423
+{"ok":true,"node":"west","release":"umbra-2.1"}{
+  id: 'trial-1798705691790',
+  phase: 'Sealed',
+  entries: 8,
+  sites: [ 'Bannu', 'Chitral', 'Dadu', 'Jhelum', 'Kaghan' ]
+}
+{"status":"success","data":{"alerts":[]}}Last 2 minutes
+Refresh
+5s
+Seconds at p95
+{instance="127.0.0.1:3000"}
+{instance="127.0.0.1:3001"}
+HTTP responses per second
+{instance="127.0.0.1:3000", status="200"}
+{instance="127.0.0.1:3000", status="201"}
+{instance="127.0.0.1:3000", status="304"}
+{instance="127.0.0.1:3000", status="400"}
+{instance="127.0.0.1:3000", status="401"}
+{instance="127.0.0.1:3000", status="403"}
+{instance="127.0.0.1:3000", status="409"}
+{instance="127.0.0.1:3001", status="200"}
+{instance="127.0.0.1:3001", status="201"}
+{instance="127.0.0.1:3001", status="304"}
+{instance="127.0.0.1:3001", status="409"}
+Read paths per second
+{result="hit"}
+{result="miss"}
+Decisions pe
+{
+  "campaign": "meridian",
+  "version": 9,
+  "phase": "Sealed",
+  "verdict": "H4",
+  "posterior": [
+    {
+      "id": "H4",
+      "p": 0.9982154691919074
+    },
+    {
+      "id": "H5",
+      "p": 0.0015265934230644128
+    },
+    {
+      "id": "H1",
+      "p": 0.00022677266347928698
+    },
+    {
+      "id": "H3",
+      "p": 0.00002619800962608998
+    },
+    {
+      "id": "H7",
+      "p": 0.0000027064321951604903
+    },
+    {
+      "id": "H2",
+      "p": 0.000002260260575755072
+    },
+    {
+      "id": "H6",
+      "p": 1.9151809732560673e-11
+    }
+  ]
+}

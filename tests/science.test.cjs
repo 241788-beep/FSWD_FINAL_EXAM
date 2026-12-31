@@ -1,3 +1,8 @@
+process.env.UMBRA_SKY_FILE = require("node:path").join(
+  __dirname,
+  "fixtures",
+  "sky.json",
+);
 const test = require("node:test"),
   assert = require("node:assert/strict"),
   { sky, chord, validate, search, evaluate, infer } = require("../dist/sky"),
@@ -146,5 +151,53 @@ test("independent direct Meridian product", () => {
           result.posterior.find((h) => h.id === sky.hypotheses[i].id).p,
       ) < 1e-12,
     ),
+  );
+});
+test("very large weights have finite pair scores", () => {
+  const w = structuredClone(sky);
+  w.hypotheses.forEach((h) => (h.weight *= 1e306));
+  assert(Math.abs(search(w).score - search(sky).score) < 1e-12);
+});
+test("all-cloud comparison preserves neutral factors and source readings", () => {
+  const s = require("../data/meridian.json").reduce(act, opening()),
+    r = require("../dist/compare").review(s, "*");
+  assert.equal(r.clear, 0);
+  assert.equal(r.verdict, "Inconclusive");
+  assert.equal(r.ranking[0].factors.length, 5);
+  assert(r.ranking.every((h) => h.factors.every((f) => f.likelihood === 1)));
+  assert.equal(view(s).clear, 5);
+});
+test("empty weather threshold gives no deployment", () => {
+  const s = opening();
+  s.world.stations.forEach((st) => (st.q = 0.7));
+  assert.equal(
+    require("../dist/compare").compare([], 0, s).threshold.sites.length,
+    0,
+  );
+});
+test("identical contact predictions preserve prior odds", () => {
+  const w = structuredClone(sky);
+  w.hypotheses = [
+    { id: "B", centre: 0, radius: 10, weight: 1 },
+    { id: "A", centre: 0, radius: 10, weight: 3 },
+    { id: "C", centre: 30, radius: 2, weight: 1 },
+  ];
+  const r = infer(w, [
+    { station: "Gul", kind: "HIT", start: -1325, end: 1175, revision: 1 },
+  ]);
+  assert.equal(r.length, 3);
+  assert(Math.abs(r[0].p / r[1].p - 3) < 1e-10);
+});
+test("version nine remains immutable", () => {
+  const s = require("../data/meridian.json").reduce(act, opening());
+  assert.throws(
+    () =>
+      act(s, {
+        action: "report",
+        station: "Bannu",
+        revision: 2,
+        kind: "CLOUD",
+      }),
+    /unavailable/,
   );
 });

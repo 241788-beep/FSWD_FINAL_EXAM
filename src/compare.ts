@@ -28,6 +28,10 @@ export function compare(
     greedy = policy(-1);
   return {
     budget: world.budget,
+    excluded: exclude.filter(Boolean),
+    model: s.model.version,
+    constantModel: "constant-2",
+    constantProbability: s.model.constant,
     optimum,
     greedy,
     threshold: policy(0.7),
@@ -48,7 +52,14 @@ export function review(s: State, omit?: string) {
     verdict,
   } = view({
     ...s,
-    reports: s.reports.filter((r) => omit !== "*" && r.station !== omit),
+    reports:
+      omit === "*"
+        ? s.reports.map(({ station, revision }) => ({
+            station,
+            revision,
+            kind: "CLOUD" as const,
+          }))
+        : s.reports.filter((r) => r.station !== omit),
   });
   return { ranking, clear, verdict };
 }

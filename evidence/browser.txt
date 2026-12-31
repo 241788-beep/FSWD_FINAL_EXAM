@@ -1,4 +1,14 @@
+{
+  id: 'trial-1798705739596',
+  phase: 'Sealed',
+  entries: 8,
+  sites: [ 'Bannu', 'Chitral', 'Dadu', 'Jhelum', 'Kaghan' ]
+}
+Race [ [ '4df940f72405', 201 ], [ '4df940f72405', 409 ] ]
+read 4df940f72405 2.836533999999972
+read 4df940f72405 2.2852430000000368
 PASS authentication, authorization, payload, replay, history and key conflict
 PASS director saved and locked one site
 PASS observer polling, reload and signed contacts at 390px
+PASS exported history replays offline at v2
 PASS analyst history pinned, current publication and cloud preview

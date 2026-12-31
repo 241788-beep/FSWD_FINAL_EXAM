@@ -1,3 +1,8 @@
+process.env.UMBRA_SKY_FILE = require("node:path").join(
+  __dirname,
+  "fixtures",
+  "sky.json",
+);
 const test = require("node:test"),
   assert = require("node:assert/strict");
 const {

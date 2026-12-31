@@ -71,6 +71,7 @@ export async function init() {
 export class Ledger {
   private tail = Promise.resolve();
   async events(id: string, cut?: number) {
+    if (!url) await this.tail;
     return db.getRepository(Decision).find({
       where: {
         campaign: id,
@@ -89,7 +90,14 @@ export class Ledger {
     )
       throw new BadRequestException("Unknown version");
     const v = cut ?? latest.version;
-    const k = ["umbra2", id, latest.catalogue, v].join(":");
+    const k = [
+      "umbra2",
+      id,
+      latest.catalogue,
+      latest.model.version,
+      latest.release,
+      v,
+    ].join(":");
     const cached =
       cache?.isReady && v ? await cache.get(k).catch(() => null) : null;
     if (cached) {

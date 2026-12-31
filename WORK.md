@@ -24,3 +24,9 @@ Implementation and initial review were AI-assisted for Abuzar Ghafari. Student r
 ## Release record
 
 Local tag umbra-2.0 on feature/campaign. See evidence/tests.txt, browser.txt, service.txt, changed.txt and the original raw load samples. No remote URL, published digest or approval was available. The manifest covers all delivered files except itself. The bundle preserves the tagged source and excludes the bundle and packaging manifest.
+
+## Verification revision | umbra-2.1
+
+The supplied starter tree matched the starter tag. A clean installation of the first release passed 36 tests. The follow-up review found that the scripted rehearsal could send invalid HITs for a sub-millisecond crossing. The alternate fixture now seals successfully. The threshold policy now explicitly reports no deployment, and an all-cloud preview preserves station identities. Export uses a Blob and includes the campaign even at v0. A browser test downloads v2 and runs the offline replay after the live state changes. Scientific checks also cover duplicate predictions, extreme prior weights and sealing. All 42 tests passed. The earlier journal still replays. TypeORM was upgraded to 1.1.4 after three moderate production dependency findings. The revised production audit reports zero known advisories. This is a point-in-time result.
+
+The reviewed tag contains the revised code, lockfile and evidence. Use git show umbra-2.1 and git diff starter umbra-2.1. The two-replica NGINX run and the Grafana and Prometheus checks used local processes. Docker, CI publication, deployment approvals, image rollback and an independent usability review remain unverified.

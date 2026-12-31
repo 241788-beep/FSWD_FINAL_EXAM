@@ -4,7 +4,7 @@ Use the examination paper as the operating agreement. This repository is an inhe
 
 ## Run on a laptop
 
-Install Node.js 22.12 or newer in the 22 line, or Node.js 24, with npm. Run these commands in the directory containing package.json.
+Install Node.js 22.13 or newer in the 22 line, or Node.js 24.11+, with npm. Run these commands in the directory containing package.json.
 
     npm ci
     npm run build

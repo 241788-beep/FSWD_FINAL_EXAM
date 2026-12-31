@@ -38,6 +38,7 @@ export function validate(w: Sky) {
   const check = (ok: any, label: string) => {
     if (!ok) throw new BadRequestException("Invalid catalogue input: " + label);
   };
+  check(w && typeof w === "object", "catalogue");
   check(Number.isFinite(w.speed) && w.speed > 0, "speed");
   check(Number.isFinite(w.budget) && w.budget > 0, "budget");
   check(Number.isInteger(w.limit) && w.limit >= 1 && w.limit <= 6, "limit");
@@ -83,7 +84,11 @@ export function validate(w: Sky) {
   }
   return w;
 }
-export const sky: Sky = validate(read("sky"));
+export const sky: Sky = validate(
+  process.env.UMBRA_SKY_FILE
+    ? JSON.parse(readFileSync(process.env.UMBRA_SKY_FILE, "utf8"))
+    : read("sky"),
+);
 export const ascii = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0);
 export const model = read("model");
 export function probability(s: Station) {
@@ -115,7 +120,10 @@ export function evaluate(world: Sky, ids: string[]) {
     sites.length > world.limit
   )
     throw new BadRequestException("Invalid deployment");
-  const total = world.hypotheses.reduce((n, h) => n + h.weight, 0);
+  const rawTotal = world.hypotheses.reduce((n, h) => n + h.weight, 0);
+  const scale = Math.max(...world.hypotheses.map((h) => h.weight));
+  const total = world.hypotheses.reduce((n, h) => n + h.weight / scale, 0);
+  const prior = (h: Body) => h.weight / scale / total;
   let score = 0;
   const pairs = [];
   for (const a of world.hypotheses)
@@ -128,7 +136,10 @@ export function evaluate(world: Sky, ids: string[]) {
       for (const s of distinguishing)
         zones[s.zone] = Math.max(zones[s.zone] ?? 0, s.q ?? probability(s));
       const p = 1 - Object.values(zones).reduce((m, q) => m * (1 - q), 1);
-      const gain = (p * a.weight * b.weight) / (total * total);
+      const gain =
+        Number.isFinite(rawTotal ** 2) && rawTotal ** 2 > 1e-280
+          ? (p * a.weight * b.weight) / (rawTotal * rawTotal)
+          : p * prior(a) * prior(b);
       pairs.push({
         left: a.id,
         zones,
@@ -207,5 +218,5 @@ export function infer(world: Sky, reports: Report[]) {
   const sum = scaled.reduce((a, h) => a + h.value, 0);
   return scaled
     .map((h) => ({ ...h, p: h.value / sum }))
-    .sort((a, b) => b.logWeight - a.logWeight || ascii(a.id, b.id));
+    .sort((a, b) => b.p - a.p || ascii(a.id, b.id));
 }

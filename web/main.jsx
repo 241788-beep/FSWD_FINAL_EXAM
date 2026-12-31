@@ -49,14 +49,21 @@ const selection = createSlice({
 });
 const store = configureStore({ reducer: selection.reducer });
 const Night = createContext(null);
-const pct = (n) => (100 * n).toFixed(1) + "%";
+const pct = (n) =>
+  (n > 0 && n < 0.0001 ? (100 * n).toPrecision(3) : (100 * n).toFixed(2)) + "%";
 function useNight(id, at) {
   const [night, set] = useState(null),
     [error, fail] = useState("");
   const refresh = () =>
     api("api/night/" + id + at)
       .then((s) => {
-        set((old) => (!old || old.version <= s.version ? s : old));
+        set((old) =>
+          !old ||
+          old.version < s.version ||
+          (old.version === 0 && old.catalogue !== s.catalogue)
+            ? s
+            : old,
+        );
         fail("");
       })
       .catch((e) => fail(e.message));
@@ -270,6 +277,8 @@ function SkyMap({ world, ids, h }) {
 }
 function Delta({ a, b }) {
   if (!a || !b) return null;
+  if (!a.sites.length)
+    return <p>No deployment. No candidate pair is distinguished.</p>;
   const changes = a.pairs
     .map((p, i) => ({ ...p, d: p.gain - (b.pairs[i]?.gain || 0) }))
     .sort((x, y) => Math.abs(y.d) - Math.abs(x.d));
@@ -328,6 +337,9 @@ function Planner() {
         .reduce((v, s) => v + s.cost, 0),
     [world, ids],
   );
+  useEffect(() => {
+    compare(null);
+  }, [excluded]);
   const choose = (sites) => dispatch(selection.actions.set(sites));
   return (
     <div className="row g-4">
@@ -409,7 +421,10 @@ function Planner() {
               run(async () =>
                 show(
                   await api(
-                    "api/score?campaign=" + id + "&sites=" + ids.join(","),
+                    "api/score?campaign=" +
+                      id +
+                      "&sites=" +
+                      encodeURIComponent(ids.join(",")),
                   ),
                 ),
               )
@@ -430,7 +445,7 @@ function Planner() {
                         "&extra=" +
                         n +
                         "&exclude=" +
-                        excluded.join(","),
+                        encodeURIComponent(excluded.join(",")),
                     ),
                   ),
                 )
@@ -441,12 +456,27 @@ function Planner() {
           ))}
           {comparison && (
             <div>
-              <b>Budget {comparison.budget}</b>
+              <b>
+                Budget {comparison.budget} · {comparison.model} · excluded{" "}
+                {comparison.excluded.join(", ") || "none"}
+              </b>
               {["optimum", "greedy", "threshold", "constant"].map((k) => (
                 <div key={k}>
-                  {k} · {comparison[k].sites.join(", ")} ·{" "}
+                  {k === "constant"
+                    ? comparison.constantModel +
+                      " (q=" +
+                      pct(comparison.constantProbability) +
+                      ")"
+                    : k}{" "}
+                  · {comparison[k].sites.join(", ")} ·{" "}
                   {comparison[k].score.toFixed(6)} · {comparison[k].cost}{" "}
                   credits {k === "threshold" && "(above 70%)"}
+                  {comparison[k].examined && (
+                    <div>
+                      {comparison[k].examined} plans ·{" "}
+                      {comparison.budget - comparison[k].cost} unused
+                    </div>
+                  )}
                   <Delta a={comparison[k]} b={base} />
                 </div>
               ))}
@@ -809,6 +839,17 @@ function Evidence() {
       live = false;
     };
   }, [omit, s.version]);
+  const download = useMemo(
+    () =>
+      URL.createObjectURL(
+        new Blob(
+          [JSON.stringify({ campaign: id, publication: s, journal: events })],
+          { type: "application/json" },
+        ),
+      ),
+    [s, events, id],
+  );
+  useEffect(() => () => URL.revokeObjectURL(download), [download]);
   const h = s.posterior.find((x) => x.id === candidate) || s.posterior[0];
   return (
     <div className="row g-4">
@@ -842,7 +883,7 @@ function Evidence() {
           </select>
         </label>
         {review && (
-          <h3>
+          <h3 className="preview">
             Preview · {review.verdict} · {review.clear} clear · leader{" "}
             {review.ranking[0].id}
           </h3>
@@ -854,7 +895,7 @@ function Evidence() {
             </b>{" "}
             · centre {x.centre} km · radius {x.radius} km{" "}
             {review && (
-              <small>
+              <small className="preview">
                 → {pct(review.ranking.find((r) => r.id === x.id).p)}
               </small>
             )}
@@ -928,15 +969,7 @@ function Evidence() {
         <h2>Decision history</h2>
         <button onClick={() => window.print()}>Print</button>{" "}
         {events.length === s.version && (
-          <a
-            download={id + "-v" + s.version + ".json"}
-            href={
-              "data:application/json;charset=utf-8," +
-              encodeURIComponent(
-                JSON.stringify({ publication: s, journal: events }),
-              )
-            }
-          >
+          <a download={id + "-v" + s.version + ".json"} href={download}>
             Export evidence
           </a>
         )}

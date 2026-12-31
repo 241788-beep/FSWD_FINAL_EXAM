@@ -1,6 +1,6 @@
 # Umbra 2.0 | Exam runbook
 
-Start with README.md. Windows PowerShell users can invoke npm.cmd for every npm command. Use a clean directory. Node 22.12+ or 24 is required. The offline runtime uses installed dependencies. No live forecast API is needed.
+Start with README.md. Windows PowerShell users can invoke npm.cmd for every npm command. Use a clean directory. Node 22.13+ or 24.11+ is required. The offline runtime uses installed dependencies. No live forecast API is needed.
 
 ## A five-minute defence
 
@@ -31,14 +31,25 @@ The schema upgrade is additive. Raw starter snapshots omit provenance. Do not in
 
 Each transaction takes a campaign hash advisory lock before a row lock, including on first use. The four second timeout bounds waiting. A hash collision may delay another campaign. Unique campaign/version and campaign/key constraints backstop the lock. Inserts maintain two indexes and retain snapshots, trading space for reproducible retries. Ordinary SQL updates and deletes on decisions are blocked. Restrict owner access. The measured history index scan used a 100,000-row temporary analogue. See evidence/service.txt.
 
-Redis keys umbra2:campaign:catalogueHash:version expire in 20 seconds. Every read checks the SQL head first. New versions bypass old keys immediately. Cache loss adds reconstruction and historical lookups. SQL failure returns an error. Flush the isolated cache before restoring an earlier database. Do not expose internal ports.
+Redis keys umbra2:campaign:catalogueHash:model:release:version expire in 20 seconds. Every read checks the SQL head first. New versions bypass old keys immediately. Cache loss adds reconstruction and historical lookups. SQL failure returns an error. Flush the isolated cache before restoring an earlier database. Do not expose internal ports.
 
 ## Incident drill
 
 Run node --env-file=.env scripts/load.cjs after setting BASE_URL as in README. Set RESULT to a different output filename on each run. The operation schedule is fixed. For a controlled interruption set SIGNAL_FILE to an unused local path and run a second shell waiting for it to appear at operation 250. Stop west using docker compose kill west. Keep it down for 35 seconds for the alert. Restart with docker compose up -d --wait west then docker compose exec edge nginx -s reload. Check both X-Node values and the same historical publication. For a faster workload the kill can arrive too late. Check raw timestamps and replica counts before describing it as interrupted.
 
-ReplicaDown requires fewer than two targets for 15 seconds. Check Prometheus targets, service logs and /health. Restore the failed process and confirm two healthy targets. SlowConsole requires p95 above 0.5 s over two minutes for one minute. Inspect cache misses, request logs and database lock waits. Restore cache or remove excess load. Confirm latency stays below target for another window. These rules are provisioned, with no claim of a live alert notification. A short run cannot establish sustained latency or a Grafana alert.
+ReplicaDown requires fewer than two targets for 15 seconds. Check Prometheus targets, service logs and /health. Restore the failed process and confirm two healthy targets. SlowConsole requires p95 above 0.5 s over two minutes for one minute. Inspect cache misses, request logs and database lock waits. Restore cache or remove excess load. Confirm latency stays below target for another window. ReplicaDown fired and cleared in the local process drill. No external notifications were sent.
 
 ## Promotion
 
 Use two isolated self-hosted runners with labels umbra-stage and umbra and separate RELEASE_DIR settings. Require protected environment review for observatory and a private repository. The workflow scans and transfers the tested image, pushes its commit tag and promotes by digest. Retain the workflow URL, scan, approval, digest and health result. In isolated staging record Meridian v9, attempt a deliberately unhealthy image with bash ops/release.sh, then verify the prior digest in /health and replay v9. A pull failure leaves the running image untouched. No registry publication, external approval, deployment or rollback is asserted by this local package.
+
+## Verified local release 2.1
+
+The final NGINX process drill used the real service binaries with local loopback addresses replacing Compose hostnames. Read evidence/network.txt, nginx-healthy.json, nginx-outage.json, alert.json, recovery.json and dashboard.png together. Earlier service.txt, healthy.json and interrupted.json refer to the preliminary Node proxy run. The 08:27 UTC interval includes Meridian request 4b5b7d8a-9024-416e-aef6-a2dcad0d4bfb in trace.jsonl and decision 1 in meridian.json. Metrics are aggregated, so the request ID is needed to attribute a write. The physical backup replay is in restored.json. The cache drill sampled 5.72 ms cold and 2.96 ms warm and sealed a new campaign with Redis stopped. These are individual samples.
+
+Run the alternative input with a free local port after building. In a new PowerShell session use the following and run npm.cmd run smoke from a second window. The default input remains data/sky.json when the variable is unset.
+
+    $env:UMBRA_SKY_FILE="tests/fixtures/short.json"
+    npm.cmd start
+
+The input is intentionally very fast. A geometrically positive pass can round to identical milliseconds. The rehearsal uses CLOUD when no valid integer HIT can be sent. The server still rejects equal contacts. Reference tests load tests/fixtures/sky.json. The active-catalogue test always uses the selected input.

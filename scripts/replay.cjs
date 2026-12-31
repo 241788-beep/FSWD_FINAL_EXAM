@@ -17,7 +17,7 @@ let s = {
 const plain = (x) => JSON.parse(JSON.stringify(x));
 for (const e of rows.slice(0, cut)) {
   try {
-    assert.equal(e.campaign, rows[0].campaign);
+    assert.equal(e.campaign, file.campaign ?? rows[0].campaign);
     assert.equal(e.key, e.command.key);
     assert.equal(e.version, s.version + 1);
     s = decide(s, e.command, e.actor);
@@ -35,7 +35,7 @@ if (file.publication && cut === rows.length)
 console.log(
   JSON.stringify(
     {
-      campaign: rows[0]?.campaign,
+      campaign: file.campaign ?? rows[0]?.campaign,
       version: cut,
       phase: s.phase,
       verdict: v.verdict,

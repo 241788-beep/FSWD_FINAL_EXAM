@@ -55,7 +55,7 @@ export type State = {
   reports: Report[];
 };
 import { createHash } from "node:crypto";
-export const release = process.env.RELEASE_ID || "umbra-2.0";
+export const release = process.env.RELEASE_ID || "umbra-2.1";
 export const opening = (): State => ({
   world: {
     ...sky,

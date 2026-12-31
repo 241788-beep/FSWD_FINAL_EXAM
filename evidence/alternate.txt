@@ -1,0 +1,14 @@
+ℹ tests 42
+ℹ suites 0
+ℹ pass 42
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 428.599885
+{
+  id: 'trial-1798705705727',
+  phase: 'Sealed',
+  entries: 4,
+  sites: [ 'X0' ]
+}

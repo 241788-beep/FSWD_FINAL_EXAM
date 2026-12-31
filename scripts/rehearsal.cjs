@@ -47,9 +47,15 @@ async function run() {
     await send(observer, "report", {
       station,
       revision: 1,
-      ...(c
-        ? { kind: "HIT", start: c.start + s.clock, end: c.end + s.clock }
-        : { kind: "MISS" }),
+      ...(!c
+        ? { kind: "MISS" }
+        : Number.isInteger(c.start + s.clock) &&
+            Number.isInteger(c.end + s.clock) &&
+            c.start < c.end &&
+            c.start + s.clock >= -60000 &&
+            c.end + s.clock <= 60000
+          ? { kind: "HIT", start: c.start + s.clock, end: c.end + s.clock }
+          : { kind: "CLOUD" }),
     });
   }
   await send(director, "seal");

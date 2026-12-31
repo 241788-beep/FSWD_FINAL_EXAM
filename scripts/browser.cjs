@@ -26,6 +26,12 @@ const assert = require("node:assert/strict");
       page("observer", "capture", 390),
       page("analyst", "evidence", 1366),
     ]);
+    await d.getByText("Optimise", { exact: true }).click();
+    await d.getByLabel("Select Chitral").check();
+    await d.getByLabel("Exclude Dadu").check();
+    await d.getByText("Compare at 14 credits").click();
+    await d.getByText(/excluded Dadu/).waitFor();
+    await d.getByText("Use saved").click();
     await d.getByLabel("Select Bannu").check();
     await d.getByText("Save plan").click();
     await d.getByText("Lock saved plan").click();
@@ -47,6 +53,19 @@ const assert = require("node:assert/strict");
     await d.getByText("Observe", { exact: true }).click();
     await d.getByText("Seal campaign").click();
     await d.locator(".strip").filter({ hasText: "Sealed" }).waitFor();
+    const event = a.waitForEvent("download");
+    await a.getByText("Export evidence").click();
+    const file = await (await event).path();
+    const replay = JSON.parse(
+      require("node:child_process").execFileSync(
+        process.execPath,
+        ["scripts/replay.cjs", file],
+        { encoding: "utf8" },
+      ),
+    );
+    assert.equal(replay.campaign, id);
+    assert.equal(replay.version, 2);
+    console.log("PASS exported history replays offline at v2");
     await a.waitForTimeout(3200);
     assert.match(await a.locator(".strip").innerText(), /v2/);
     await a.getByText("Return to live").click();

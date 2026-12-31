@@ -229,3 +229,8 @@ select:focus-visible {
     break-inside: avoid;
   }
 }
+@media print {
+  .preview {
+    display: none !important;
+  }
+}

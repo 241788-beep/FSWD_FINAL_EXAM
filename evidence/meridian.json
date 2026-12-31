@@ -4,9 +4,9 @@
     "campaign": "meridian",
     "version": 1,
     "actor": "director",
-    "key": "1c84c12c-678f-4ef9-aff1-87b25604a338",
+    "key": "188a0752-b4f1-4a3f-90a4-6243ba4d2018",
     "command": {
-      "key": "1c84c12c-678f-4ef9-aff1-87b25604a338",
+      "key": "188a0752-b4f1-4a3f-90a4-6243ba4d2018",
       "version": 0,
       "action": "plan",
       "sites": [
@@ -257,7 +257,7 @@
         "brier": 0.17563697002491913,
         "trainingRows": 900
       },
-      "release": "umbra-2.0",
+      "release": "umbra-2.1",
       "catalogue": "f1cb2f804a0969162009bf6ec03a7e47152e18ed9f62568edebdfe8cf68e01c9",
       "phase": "Draft",
       "version": 1,
@@ -270,7 +270,7 @@
       ],
       "reports": []
     },
-    "request": "26adf586-7561-4f36-8fdd-e27ee90757e6",
+    "request": "4b5b7d8a-9024-416e-aef6-a2dcad0d4bfb",
     "response": {
       "world": {
         "speed": 8,
@@ -511,7 +511,7 @@
         "brier": 0.17563697002491913,
         "trainingRows": 900
       },
-      "release": "umbra-2.0",
+      "release": "umbra-2.1",
       "catalogue": "f1cb2f804a0969162009bf6ec03a7e47152e18ed9f62568edebdfe8cf68e01c9",
       "phase": "Draft",
       "version": 1,
@@ -916,16 +916,16 @@
       "clear": 0,
       "verdict": "Inconclusive"
     },
-    "at": "2026-12-31T08:20:10.133Z"
+    "at": "2026-12-31T08:27:36.645Z"
   },
   {
     "seq": 2,
     "campaign": "meridian",
     "version": 2,
     "actor": "director",
-    "key": "4ca574db-39e8-400e-87fe-6f7016a426e8",
+    "key": "09041272-672e-4834-a534-a371ab4f1b58",
     "command": {
-      "key": "4ca574db-39e8-400e-87fe-6f7016a426e8",
+      "key": "09041272-672e-4834-a534-a371ab4f1b58",
       "version": 1,
       "action": "lock"
     },
@@ -1169,7 +1169,7 @@
         "brier": 0.17563697002491913,
         "trainingRows": 900
       },
-      "release": "umbra-2.0",
+      "release": "umbra-2.1",
       "catalogue": "f1cb2f804a0969162009bf6ec03a7e47152e18ed9f62568edebdfe8cf68e01c9",
       "phase": "Live",
       "version": 2,
@@ -1182,7 +1182,7 @@
       ],
       "reports": []
     },
-    "request": "1e2e0e21-2ede-4bf7-9f8b-a3cd134755df",
+    "request": "a9ef6bdd-c35a-4725-8916-48f65c2b5a41",
     "response": {
       "world": {
         "speed": 8,
@@ -1423,7 +1423,7 @@
         "brier": 0.17563697002491913,
         "trainingRows": 900
       },
-      "release": "umbra-2.0",
+      "release": "umbra-2.1",
       "catalogue": "f1cb2f804a0969162009bf6ec03a7e47152e18ed9f62568edebdfe8cf68e01c9",
       "phase": "Live",
       "version": 2,
@@ -1828,16 +1828,16 @@
       "clear": 0,
       "verdict": "Inconclusive"
     },
-    "at": "2026-12-31T08:20:10.154Z"
+    "at": "2026-12-31T08:27:36.659Z"
   },
   {
     "seq": 3,
     "campaign": "meridian",
     "version": 3,
     "actor": "observer",
-    "key": "ee3326ab-e042-48c0-a75a-8769f6e28e0e",
+    "key": "34e59b8f-3116-4c63-838c-ab24eda71764",
     "command": {
-      "key": "ee3326ab-e042-48c0-a75a-8769f6e28e0e",
+      "key": "34e59b8f-3116-4c63-838c-ab24eda71764",
       "version": 2,
       "action": "report",
       "station": "Bannu",
@@ -2084,7 +2084,7 @@
         "brier": 0.17563697002491913,
         "trainingRows": 900
       },
-      "release": "umbra-2.0",
+      "release": "umbra-2.1",
       "catalogue": "f1cb2f804a0969162009bf6ec03a7e47152e18ed9f62568edebdfe8cf68e01c9",
       "phase": "Live",
       "version": 3,
@@ -2103,7 +2103,7 @@
         }
       ]
     },
-    "request": "e41213d7-ee24-4bcf-a802-93f68bc7f478",
+    "request": "b92ceaff-8a67-44c0-80e9-07969c45f15c",
     "response": {
       "world": {
         "speed": 8,
@@ -2344,7 +2344,7 @@
         "brier": 0.17563697002491913,
         "trainingRows": 900
       },
-      "release": "umbra-2.0",
+      "release": "umbra-2.1",
       "catalogue": "f1cb2f804a0969162009bf6ec03a7e47152e18ed9f62568edebdfe8cf68e01c9",
       "phase": "Live",
       "version": 3,
@@ -2814,16 +2814,16 @@
       "clear": 1,
       "verdict": "Inconclusive"
     },
-    "at": "2026-12-31T08:20:10.179Z"
+    "at": "2026-12-31T08:27:36.670Z"
   },
   {
     "seq": 4,
     "campaign": "meridian",
     "version": 4,
     "actor": "observer",
-    "key": "805df546-01dc-481c-ae96-d3d473cff44d",
+    "key": "404d1f84-fb89-41e1-9dd5-23627e247fab",
     "command": {
-      "key": "805df546-01dc-481c-ae96-d3d473cff44d",
+      "key": "404d1f84-fb89-41e1-9dd5-23627e247fab",
       "version": 3,
       "action": "report",
       "station": "Dadu",
@@ -3072,7 +3072,7 @@
         "brier": 0.17563697002491913,
         "trainingRows": 900
       },
-      "release": "umbra-2.0",
+      "release": "umbra-2.1",
       "catalogue": "f1cb2f804a0969162009bf6ec03a7e47152e18ed9f62568edebdfe8cf68e01c9",
       "phase": "Live",
       "version": 4,
@@ -3098,7 +3098,7 @@
         }
       ]
     },
-    "request": "f03dbd07-62bb-4c93-bd9f-b2e1203948ef",
+    "request": "a74d90f9-e939-4b02-b837-ccea3fd66b27",
     "response": {
       "world": {
         "speed": 8,
@@ -3339,7 +3339,7 @@
         "brier": 0.17563697002491913,
         "trainingRows": 900
       },
-      "release": "umbra-2.0",
+      "release": "umbra-2.1",
       "catalogue": "f1cb2f804a0969162009bf6ec03a7e47152e18ed9f62568edebdfe8cf68e01c9",
       "phase": "Live",
       "version": 4,
@@ -3898,16 +3898,16 @@
       "clear": 2,
       "verdict": "Inconclusive"
     },
-    "at": "2026-12-31T08:20:10.193Z"
+    "at": "2026-12-31T08:27:36.679Z"
   },
   {
     "seq": 5,
     "campaign": "meridian",
     "version": 5,
     "actor": "observer",
-    "key": "929d75d5-4afe-47df-9818-26c658e93fd9",
+    "key": "2372de2e-9a69-40c1-b256-745d6cda1582",
     "command": {
-      "key": "929d75d5-4afe-47df-9818-26c658e93fd9",
+      "key": "2372de2e-9a69-40c1-b256-745d6cda1582",
       "version": 4,
       "action": "report",
       "station": "Gul",
@@ -4154,7 +4154,7 @@
         "brier": 0.17563697002491913,
         "trainingRows": 900
       },
-      "release": "umbra-2.0",
+      "release": "umbra-2.1",
       "catalogue": "f1cb2f804a0969162009bf6ec03a7e47152e18ed9f62568edebdfe8cf68e01c9",
       "phase": "Live",
       "version": 5,
@@ -4185,7 +4185,7 @@
         }
       ]
     },
-    "request": "1d926ab4-9ae4-4e71-9c35-d0c9d0ea807a",
+    "request": "ce342541-c060-4b61-aa93-b1335b0cda95",
     "response": {
       "world": {
         "speed": 8,
@@ -4426,7 +4426,7 @@
         "brier": 0.17563697002491913,
         "trainingRows": 900
       },
-      "release": "umbra-2.0",
+      "release": "umbra-2.1",
       "catalogue": "f1cb2f804a0969162009bf6ec03a7e47152e18ed9f62568edebdfe8cf68e01c9",
       "phase": "Live",
       "version": 5,
@@ -5054,16 +5054,16 @@
       "clear": 2,
       "verdict": "Inconclusive"
     },
-    "at": "2026-12-31T08:20:10.201Z"
+    "at": "2026-12-31T08:27:36.689Z"
   },
   {
     "seq": 6,
     "campaign": "meridian",
     "version": 6,
     "actor": "observer",
-    "key": "677eb774-a8cd-49ef-a60c-51bfdf6c187b",
+    "key": "0832f9fb-9245-4ea0-8a08-92cad146e36d",
     "command": {
-      "key": "677eb774-a8cd-49ef-a60c-51bfdf6c187b",
+      "key": "0832f9fb-9245-4ea0-8a08-92cad146e36d",
       "version": 5,
       "action": "report",
       "station": "Jhelum",
@@ -5312,7 +5312,7 @@
         "brier": 0.17563697002491913,
         "trainingRows": 900
       },
-      "release": "umbra-2.0",
+      "release": "umbra-2.1",
       "catalogue": "f1cb2f804a0969162009bf6ec03a7e47152e18ed9f62568edebdfe8cf68e01c9",
       "phase": "Live",
       "version": 6,
@@ -5350,7 +5350,7 @@
         }
       ]
     },
-    "request": "da0bad47-95c1-4434-bfb4-582118e2384f",
+    "request": "7005968c-ac66-4f08-8e19-b240f32d423f",
     "response": {
       "world": {
         "speed": 8,
@@ -5591,7 +5591,7 @@
         "brier": 0.17563697002491913,
         "trainingRows": 900
       },
-      "release": "umbra-2.0",
+      "release": "umbra-2.1",
       "catalogue": "f1cb2f804a0969162009bf6ec03a7e47152e18ed9f62568edebdfe8cf68e01c9",
       "phase": "Live",
       "version": 6,
@@ -6308,16 +6308,16 @@
       "clear": 3,
       "verdict": "H4"
     },
-    "at": "2026-12-31T08:20:10.209Z"
+    "at": "2026-12-31T08:27:36.698Z"
   },
   {
     "seq": 7,
     "campaign": "meridian",
     "version": 7,
     "actor": "observer",
-    "key": "b2b50fba-c373-404a-9f43-3fb1301a73a2",
+    "key": "6b2a8ace-af94-41c4-a1f6-95a229616429",
     "command": {
-      "key": "b2b50fba-c373-404a-9f43-3fb1301a73a2",
+      "key": "6b2a8ace-af94-41c4-a1f6-95a229616429",
       "version": 6,
       "action": "report",
       "station": "Kaghan",
@@ -6564,7 +6564,7 @@
         "brier": 0.17563697002491913,
         "trainingRows": 900
       },
-      "release": "umbra-2.0",
+      "release": "umbra-2.1",
       "catalogue": "f1cb2f804a0969162009bf6ec03a7e47152e18ed9f62568edebdfe8cf68e01c9",
       "phase": "Live",
       "version": 7,
@@ -6607,7 +6607,7 @@
         }
       ]
     },
-    "request": "13ba5150-071b-4830-8a66-ca082c613c71",
+    "request": "135a7eaf-19b5-4bac-ade7-a230e3ee69b3",
     "response": {
       "world": {
         "speed": 8,
@@ -6848,7 +6848,7 @@
         "brier": 0.17563697002491913,
         "trainingRows": 900
       },
-      "release": "umbra-2.0",
+      "release": "umbra-2.1",
       "catalogue": "f1cb2f804a0969162009bf6ec03a7e47152e18ed9f62568edebdfe8cf68e01c9",
       "phase": "Live",
       "version": 7,
@@ -7625,16 +7625,16 @@
       "clear": 4,
       "verdict": "H4"
     },
-    "at": "2026-12-31T08:20:10.218Z"
+    "at": "2026-12-31T08:27:36.707Z"
   },
   {
     "seq": 8,
     "campaign": "meridian",
     "version": 8,
     "actor": "observer",
-    "key": "1a1a74a3-c287-49bc-bae5-ecf77b10c0eb",
+    "key": "05b389bc-4da3-484e-9445-456b86f246a0",
     "command": {
-      "key": "1a1a74a3-c287-49bc-bae5-ecf77b10c0eb",
+      "key": "05b389bc-4da3-484e-9445-456b86f246a0",
       "version": 7,
       "action": "report",
       "station": "Gul",
@@ -7883,7 +7883,7 @@
         "brier": 0.17563697002491913,
         "trainingRows": 900
       },
-      "release": "umbra-2.0",
+      "release": "umbra-2.1",
       "catalogue": "f1cb2f804a0969162009bf6ec03a7e47152e18ed9f62568edebdfe8cf68e01c9",
       "phase": "Live",
       "version": 8,
@@ -7928,7 +7928,7 @@
         }
       ]
     },
-    "request": "138f8960-2a5a-4546-943a-1aa1f7021d47",
+    "request": "7bc9899d-4ba5-4473-b232-b679267b5acf",
     "response": {
       "world": {
         "speed": 8,
@@ -8169,7 +8169,7 @@
         "brier": 0.17563697002491913,
         "trainingRows": 900
       },
-      "release": "umbra-2.0",
+      "release": "umbra-2.1",
       "catalogue": "f1cb2f804a0969162009bf6ec03a7e47152e18ed9f62568edebdfe8cf68e01c9",
       "phase": "Live",
       "version": 8,
@@ -8969,16 +8969,16 @@
       "clear": 5,
       "verdict": "H4"
     },
-    "at": "2026-12-31T08:20:10.225Z"
+    "at": "2026-12-31T08:27:36.744Z"
   },
   {
     "seq": 9,
     "campaign": "meridian",
     "version": 9,
     "actor": "director",
-    "key": "2799a5c5-e94a-4d41-845e-f676492cb42f",
+    "key": "4d3bb259-5add-40b5-ada8-204f858067b3",
     "command": {
-      "key": "2799a5c5-e94a-4d41-845e-f676492cb42f",
+      "key": "4d3bb259-5add-40b5-ada8-204f858067b3",
       "version": 8,
       "action": "seal"
     },
@@ -9222,7 +9222,7 @@
         "brier": 0.17563697002491913,
         "trainingRows": 900
       },
-      "release": "umbra-2.0",
+      "release": "umbra-2.1",
       "catalogue": "f1cb2f804a0969162009bf6ec03a7e47152e18ed9f62568edebdfe8cf68e01c9",
       "phase": "Sealed",
       "version": 9,
@@ -9267,7 +9267,7 @@
         }
       ]
     },
-    "request": "4a7f230f-776a-4f27-bded-1782ed936cb9",
+    "request": "2da64873-afd9-4656-b903-cbab999f510a",
     "response": {
       "world": {
         "speed": 8,
@@ -9508,7 +9508,7 @@
         "brier": 0.17563697002491913,
         "trainingRows": 900
       },
-      "release": "umbra-2.0",
+      "release": "umbra-2.1",
       "catalogue": "f1cb2f804a0969162009bf6ec03a7e47152e18ed9f62568edebdfe8cf68e01c9",
       "phase": "Sealed",
       "version": 9,
@@ -10308,6 +10308,6 @@
       "clear": 5,
       "verdict": "H4"
     },
-    "at": "2026-12-31T08:20:10.231Z"
+    "at": "2026-12-31T08:27:36.755Z"
   }
 ]
