@@ -25,9 +25,10 @@ import { randomUUID, randomBytes } from "node:crypto";
 import { hostname } from "node:os";
 import { collectDefaultMetrics, register, Histogram } from "prom-client";
 import { init, db, Ledger } from "./store";
-import { release,Command, Login } from "./night";
+import { release, Command, Login } from "./night";
 import { sky, chord, probability, model, search, evaluate } from "./sky";
-const node=process.env.INSTANCE||hostname(); const secret = process.env.JWT_SECRET || randomBytes(48).toString("hex");
+const node = process.env.INSTANCE || hostname();
+const secret = process.env.JWT_SECRET || randomBytes(48).toString("hex");
 if (
   process.env.DATABASE_URL &&
   (!process.env.JWT_SECRET || process.env.JWT_SECRET.length < 32)
@@ -63,6 +64,14 @@ class Session {
     } catch {
       throw new UnauthorizedException();
     }
+    if (
+      req.query.campaign !== undefined &&
+      (typeof req.query.campaign !== "string" ||
+        !/^[a-z0-9-]{1,40}$/.test(req.query.campaign))
+    )
+      throw new BadRequestException("Invalid campaign");
+    if (Object.values(req.query).some((v) => typeof v !== "string"))
+      throw new BadRequestException("Expected one value per query parameter");
     if (req.params.id && !/^[a-z0-9-]{1,40}$/.test(req.params.id))
       throw new BadRequestException("Invalid campaign");
     return true;
@@ -72,7 +81,7 @@ class Session {
 class Public {
   @Get("health") async health() {
     await db.query("SELECT 1");
-    return { ok: true, node,release };
+    return { ok: true, node, release };
   }
   @Get("metrics")
   @Header("Content-Type", "text/plain; version=0.0.4")
@@ -92,7 +101,12 @@ class Public {
     };
   }
 }
-function version(at?:string){if(at===undefined)return undefined;if(typeof at!=="string"||!/^\d+$/.test(at)||!Number.isSafeInteger(+at))throw new BadRequestException("Invalid version");return +at}
+function version(at?: string) {
+  if (at === undefined) return undefined;
+  if (typeof at !== "string" || !/^\d+$/.test(at) || !Number.isSafeInteger(+at))
+    throw new BadRequestException("Invalid version");
+  return +at;
+}
 @Controller("api")
 @UseGuards(Session)
 class ConsoleApi {
@@ -111,37 +125,56 @@ class ConsoleApi {
   @Get("search") solve(@Query("exclude") exclude = "") {
     return search(sky, exclude.split(","));
   }
-  @Get("compare") async plans(@Query("campaign") id?:string,
+  @Get("compare") async plans(
+    @Query("campaign") id?: string,
     @Query("exclude") exclude = "",
     @Query("extra") extra = "0",
   ) {
-    return comparePlans(exclude.split(","), Number(extra),id?await this.ledger.read(id):undefined);
+    if (!["0", "1"].includes(extra))
+      throw new BadRequestException("Invalid credit adjustment");
+    return comparePlans(
+      exclude.split(","),
+      Number(extra),
+      id ? await this.ledger.read(id) : undefined,
+    );
   }
   @Get("night/:id/review") async review(
     @Param("id") id: string,
     @Query("omit") omit?: string,
     @Query("at") at?: string,
   ) {
-    return review(
-      await this.ledger.read(id, version(at)),
-      omit,
-    );
+    return review(await this.ledger.read(id, version(at)), omit);
   }
-  @Get("score") async score(@Query("sites") sites = "",@Query("campaign") id?:string) {
-return evaluate(id?(await this.ledger.read(id)).world:sky,sites.split(","));
+  @Get("score") async score(
+    @Query("sites") sites = "",
+    @Query("campaign") id?: string,
+  ) {
+    return evaluate(
+      id ? (await this.ledger.read(id)).world : sky,
+      sites.split(","),
+    );
   }
   @Get("night/:id") state(@Param("id") id: string, @Query("at") at?: string) {
     return this.ledger.read(id, version(at));
   }
-  @Get("night/:id/events") async events(@Param("id") id: string,@Query("at") at?:string) {if(at!==undefined)await this.ledger.read(id,version(at));
-    return this.ledger.events(id,version(at));
+  @Get("night/:id/events") async events(
+    @Param("id") id: string,
+    @Query("at") at?: string,
+  ) {
+    if (at !== undefined) await this.ledger.read(id, version(at));
+    return this.ledger.events(id, version(at));
   }
   @Post("night/:id") command(
     @Param("id") id: string,
     @Body() c: Command,
     @Req() req: Request & { actor: string },
   ) {
-    return this.ledger.apply(id,c,req.actor,String(req.res?.getHeader("X-Request-Id")));
+    return this.ledger.apply(
+      id,
+      c,
+      req.actor,
+      String(req.res?.getHeader("X-Request-Id")),
+    );
   }
 }
 @Module({ controllers: [Public, ConsoleApi], providers: [Session, Ledger] })
@@ -169,8 +202,10 @@ async function main() {
       console.log(
         JSON.stringify({
           request,
-          node,release,
+          node,
+          release,
           method: req.method,
+          at: new Date().toISOString(),
           path: req.path,
           status: res.statusCode,
           seconds,
@@ -179,7 +214,11 @@ async function main() {
     });
     next();
   });
-  app.use((req:Request,res:Response,next:NextFunction)=>{if(req.path.startsWith("/api/"))res.setHeader("Cache-Control","no-store");next()})
+  app.use((req: Request, res: Response, next: NextFunction) => {
+    if (req.path.startsWith("/api/"))
+      res.setHeader("Cache-Control", "no-store");
+    next();
+  });
   app.use(files("public"));
   await app.listen(
     Number(process.env.PORT || 3000),

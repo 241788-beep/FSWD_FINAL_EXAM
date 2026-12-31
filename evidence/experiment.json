@@ -1,0 +1,469 @@
+{
+  "small": {
+    "speed": 8,
+    "budget": 2,
+    "limit": 2,
+    "stations": [
+      {
+        "id": "Astore",
+        "x": -11,
+        "y": -8,
+        "zone": "W",
+        "cost": 1,
+        "clock": 40,
+        "cloud": 0,
+        "humidity": 65,
+        "wind": 9,
+        "q": 0.9297291785904048
+      },
+      {
+        "id": "Bannu",
+        "x": 6,
+        "y": -10,
+        "zone": "W",
+        "cost": 1,
+        "clock": -80,
+        "cloud": 4,
+        "humidity": 47,
+        "wind": 19,
+        "q": 0.8919440057992429
+      },
+      {
+        "id": "Chitral",
+        "x": 0,
+        "y": -17,
+        "zone": "W",
+        "cost": 1,
+        "clock": 160,
+        "cloud": 14,
+        "humidity": 45,
+        "wind": 10,
+        "q": 0.8864083840909812
+      },
+      {
+        "id": "Dadu",
+        "x": -6,
+        "y": 17,
+        "zone": "W",
+        "cost": 1,
+        "clock": 0,
+        "cloud": 30,
+        "humidity": 52,
+        "wind": 7,
+        "q": 0.7859457245715402
+      },
+      {
+        "id": "Eagle",
+        "x": 11,
+        "y": 18,
+        "zone": "W",
+        "cost": 1,
+        "clock": -30,
+        "cloud": 10,
+        "humidity": 50,
+        "wind": 2,
+        "q": 0.9297274244268318
+      },
+      {
+        "id": "Fateh",
+        "x": 5,
+        "y": 19,
+        "zone": "W",
+        "cost": 1,
+        "clock": 110,
+        "cloud": 38,
+        "humidity": 21,
+        "wind": 6,
+        "q": 0.7862647456525255
+      }
+    ],
+    "hypotheses": [
+      {
+        "id": "H1",
+        "centre": -7,
+        "radius": 6,
+        "weight": 12
+      },
+      {
+        "id": "H2",
+        "centre": -5,
+        "radius": 9,
+        "weight": 16
+      },
+      {
+        "id": "H3",
+        "centre": -2,
+        "radius": 7,
+        "weight": 18
+      },
+      {
+        "id": "H4",
+        "centre": 0,
+        "radius": 10,
+        "weight": 22
+      },
+      {
+        "id": "H5",
+        "centre": 2,
+        "radius": 8,
+        "weight": 14
+      },
+      {
+        "id": "H6",
+        "centre": 6,
+        "radius": 7,
+        "weight": 11
+      },
+      {
+        "id": "H7",
+        "centre": 8,
+        "radius": 6,
+        "weight": 7
+      }
+    ]
+  },
+  "change": "Bannu to N",
+  "same": [
+    {
+      "sites": [
+        "Astore",
+        "Bannu"
+      ],
+      "score": 0.30220679791078736,
+      "cost": 2
+    },
+    {
+      "sites": [
+        "Astore"
+      ],
+      "score": 0.20230906926127212,
+      "cost": 1
+    },
+    {
+      "sites": [
+        "Astore",
+        "Chitral"
+      ],
+      "score": 0.20230906926127212,
+      "cost": 2
+    },
+    {
+      "sites": [
+        "Astore",
+        "Dadu"
+      ],
+      "score": 0.20230906926127212,
+      "cost": 2
+    },
+    {
+      "sites": [
+        "Astore",
+        "Eagle"
+      ],
+      "score": 0.20230906926127212,
+      "cost": 2
+    },
+    {
+      "sites": [
+        "Astore",
+        "Fateh"
+      ],
+      "score": 0.20230906926127212,
+      "cost": 2
+    },
+    {
+      "sites": [
+        "Bannu"
+      ],
+      "score": 0.17981591156912735,
+      "cost": 1
+    },
+    {
+      "sites": [
+        "Bannu",
+        "Chitral"
+      ],
+      "score": 0.17981591156912735,
+      "cost": 2
+    },
+    {
+      "sites": [
+        "Bannu",
+        "Dadu"
+      ],
+      "score": 0.17981591156912735,
+      "cost": 2
+    },
+    {
+      "sites": [
+        "Bannu",
+        "Eagle"
+      ],
+      "score": 0.17981591156912735,
+      "cost": 2
+    },
+    {
+      "sites": [
+        "Bannu",
+        "Fateh"
+      ],
+      "score": 0.17981591156912735,
+      "cost": 2
+    },
+    {
+      "sites": [
+        "Chitral"
+      ],
+      "score": 0,
+      "cost": 1
+    },
+    {
+      "sites": [
+        "Dadu"
+      ],
+      "score": 0,
+      "cost": 1
+    },
+    {
+      "sites": [
+        "Chitral",
+        "Dadu"
+      ],
+      "score": 0,
+      "cost": 2
+    },
+    {
+      "sites": [
+        "Eagle"
+      ],
+      "score": 0,
+      "cost": 1
+    },
+    {
+      "sites": [
+        "Chitral",
+        "Eagle"
+      ],
+      "score": 0,
+      "cost": 2
+    },
+    {
+      "sites": [
+        "Dadu",
+        "Eagle"
+      ],
+      "score": 0,
+      "cost": 2
+    },
+    {
+      "sites": [
+        "Fateh"
+      ],
+      "score": 0,
+      "cost": 1
+    },
+    {
+      "sites": [
+        "Chitral",
+        "Fateh"
+      ],
+      "score": 0,
+      "cost": 2
+    },
+    {
+      "sites": [
+        "Dadu",
+        "Fateh"
+      ],
+      "score": 0,
+      "cost": 2
+    },
+    {
+      "sites": [
+        "Eagle",
+        "Fateh"
+      ],
+      "score": 0,
+      "cost": 2
+    }
+  ],
+  "different": [
+    {
+      "sites": [
+        "Astore",
+        "Bannu"
+      ],
+      "score": 0.30782271427011065,
+      "cost": 2
+    },
+    {
+      "sites": [
+        "Astore"
+      ],
+      "score": 0.20230906926127212,
+      "cost": 1
+    },
+    {
+      "sites": [
+        "Astore",
+        "Chitral"
+      ],
+      "score": 0.20230906926127212,
+      "cost": 2
+    },
+    {
+      "sites": [
+        "Astore",
+        "Dadu"
+      ],
+      "score": 0.20230906926127212,
+      "cost": 2
+    },
+    {
+      "sites": [
+        "Astore",
+        "Eagle"
+      ],
+      "score": 0.20230906926127212,
+      "cost": 2
+    },
+    {
+      "sites": [
+        "Astore",
+        "Fateh"
+      ],
+      "score": 0.20230906926127212,
+      "cost": 2
+    },
+    {
+      "sites": [
+        "Bannu"
+      ],
+      "score": 0.17981591156912735,
+      "cost": 1
+    },
+    {
+      "sites": [
+        "Bannu",
+        "Chitral"
+      ],
+      "score": 0.17981591156912735,
+      "cost": 2
+    },
+    {
+      "sites": [
+        "Bannu",
+        "Dadu"
+      ],
+      "score": 0.17981591156912735,
+      "cost": 2
+    },
+    {
+      "sites": [
+        "Bannu",
+        "Eagle"
+      ],
+      "score": 0.17981591156912735,
+      "cost": 2
+    },
+    {
+      "sites": [
+        "Bannu",
+        "Fateh"
+      ],
+      "score": 0.17981591156912735,
+      "cost": 2
+    },
+    {
+      "sites": [
+        "Chitral"
+      ],
+      "score": 0,
+      "cost": 1
+    },
+    {
+      "sites": [
+        "Dadu"
+      ],
+      "score": 0,
+      "cost": 1
+    },
+    {
+      "sites": [
+        "Chitral",
+        "Dadu"
+      ],
+      "score": 0,
+      "cost": 2
+    },
+    {
+      "sites": [
+        "Eagle"
+      ],
+      "score": 0,
+      "cost": 1
+    },
+    {
+      "sites": [
+        "Chitral",
+        "Eagle"
+      ],
+      "score": 0,
+      "cost": 2
+    },
+    {
+      "sites": [
+        "Dadu",
+        "Eagle"
+      ],
+      "score": 0,
+      "cost": 2
+    },
+    {
+      "sites": [
+        "Fateh"
+      ],
+      "score": 0,
+      "cost": 1
+    },
+    {
+      "sites": [
+        "Chitral",
+        "Fateh"
+      ],
+      "score": 0,
+      "cost": 2
+    },
+    {
+      "sites": [
+        "Dadu",
+        "Fateh"
+      ],
+      "score": 0,
+      "cost": 2
+    },
+    {
+      "sites": [
+        "Eagle",
+        "Fateh"
+      ],
+      "score": 0,
+      "cost": 2
+    }
+  ],
+  "large": {
+    "ms": 816.953357,
+    "examined": 31179
+  },
+  "reference": {
+    "sites": [
+      "Bannu",
+      "Chitral",
+      "Dadu",
+      "Jhelum",
+      "Kaghan"
+    ],
+    "score": 0.36752534444633206,
+    "cost": 14
+  }
+}

@@ -13,7 +13,9 @@ import {
 } from "@nestjs/common";
 import { createClient } from "redis";
 import { Command, State, decide, opening, view } from "./night";
-import {LessThanOrEqual} from "typeorm";import {isDeepStrictEqual} from "node:util"; import { Counter } from "prom-client";
+import { LessThanOrEqual } from "typeorm";
+import { isDeepStrictEqual } from "node:util";
+import { Counter } from "prom-client";
 @Entity()
 export class Campaign {
   @PrimaryColumn() id!: string;
@@ -30,7 +32,9 @@ export class Decision {
   @Column() key!: string;
   @Column("simple-json") command!: Command;
   @Column("simple-json") snapshot!: State;
-  @Column({nullable:true,type:"varchar"}) request?:string; @Column("simple-json",{nullable:true}) response?:any; @Column() at!: string;
+  @Column({ nullable: true, type: "varchar" }) request?: string;
+  @Column("simple-json", { nullable: true }) response?: any;
+  @Column() at!: string;
 }
 const url = process.env.DATABASE_URL;
 const common = { entities: [Campaign, Decision], synchronize: !url };
@@ -66,35 +70,64 @@ export async function init() {
 @Injectable()
 export class Ledger {
   private tail = Promise.resolve();
-  async events(id: string,cut?:number) {
-    return db
-      .getRepository(Decision)
-      .find({ where: { campaign: id,...(cut===undefined?{}:{version:LessThanOrEqual(cut)}) }, order: { version: "ASC" } });
+  async events(id: string, cut?: number) {
+    return db.getRepository(Decision).find({
+      where: {
+        campaign: id,
+        ...(cut === undefined ? {} : { version: LessThanOrEqual(cut) }),
+      },
+      order: { version: "ASC" },
+    });
   }
   async read(id: string, cut?: number) {
-if(!url)await this.tail
-const latest=(await db.getRepository(Campaign).findOneBy({id}))?.state??opening()
-if(cut!==undefined&&(!Number.isSafeInteger(cut)||cut<0||cut>latest.version))throw new BadRequestException("Unknown version")
-const v=cut??latest.version
-const k=["umbra2",id,latest.catalogue,v].join(":")
-const cached=cache?.isReady&&v?await cache.get(k).catch(()=>null):null
-if(cached){hits.inc({result:"hit"});return JSON.parse(cached)}
-hits.inc({result:"miss"})
-const state=v===latest.version?latest:v===0?{...latest,version:0,sites:[],reports:[],phase:"Draft"}:(await db.getRepository(Decision).findOneByOrFail({campaign:id,version:v})).snapshot
+    if (!url) await this.tail;
+    const latest =
+      (await db.getRepository(Campaign).findOneBy({ id }))?.state ?? opening();
+    if (
+      cut !== undefined &&
+      (!Number.isSafeInteger(cut) || cut < 0 || cut > latest.version)
+    )
+      throw new BadRequestException("Unknown version");
+    const v = cut ?? latest.version;
+    const k = ["umbra2", id, latest.catalogue, v].join(":");
+    const cached =
+      cache?.isReady && v ? await cache.get(k).catch(() => null) : null;
+    if (cached) {
+      hits.inc({ result: "hit" });
+      return JSON.parse(cached);
+    }
+    hits.inc({ result: "miss" });
+    const state =
+      v === latest.version
+        ? latest
+        : v === 0
+          ? { ...latest, version: 0, sites: [], reports: [], phase: "Draft" }
+          : (
+              await db
+                .getRepository(Decision)
+                .findOneByOrFail({ campaign: id, version: v })
+            ).snapshot;
     const data = view(state);
-    if (v&&cache?.isReady)
+    if (v && cache?.isReady)
       await cache.set(k, JSON.stringify(data), { EX: 20 }).catch(() => null);
     return data;
   }
-  async apply(id: string, c: Command, actor: string,request?:string) {
-const canonical=(command:Command)=>JSON.parse(JSON.stringify({...command,...(command.sites?{sites:[...command.sites].sort()}:{})}))
-let fresh=false
+  async apply(id: string, c: Command, actor: string, request?: string) {
+    const canonical = (command: Command) =>
+      JSON.parse(
+        JSON.stringify({
+          ...command,
+          ...(command.sites ? { sites: [...command.sites].sort() } : {}),
+        }),
+      );
+    let fresh = false;
 
     const run = () =>
       db.transaction(async (manager) => {
         const repo = manager.getRepository(Campaign);
-        if(url)await manager.query("SET LOCAL lock_timeout='4s'")
-if (url) await manager.query("SELECT pg_advisory_xact_lock(hashtext($1))", [
+        if (url) await manager.query("SET LOCAL lock_timeout='4s'");
+        if (url)
+          await manager.query("SELECT pg_advisory_xact_lock(hashtext($1))", [
             id,
           ]);
         let night = await repo.findOne({
@@ -105,13 +138,20 @@ if (url) await manager.query("SELECT pg_advisory_xact_lock(hashtext($1))", [
         const journal = manager.getRepository(Decision);
         const prev = await journal.findOneBy({ campaign: id, key: c.key });
         if (prev) {
-          if (prev.actor !== actor || !isDeepStrictEqual(canonical(prev.command),canonical(c)))
+          if (
+            prev.actor !== actor ||
+            !isDeepStrictEqual(canonical(prev.command), canonical(c))
+          )
             throw new ConflictException("Key taken");
-          return prev.response??view(prev.snapshot);
+          return prev.response ?? view(prev.snapshot);
         }
         night.state = decide(night.state, c, actor);
         await repo.save(night);
-        fresh=true;const response=view(night.state);await journal.insert({request,response:response as any,
+        fresh = true;
+        const response = view(night.state);
+        await journal.insert({
+          request,
+          response: response as any,
           campaign: id,
           version: night.state.version,
           key: c.key,
@@ -129,7 +169,7 @@ if (url) await manager.query("SELECT pg_advisory_xact_lock(hashtext($1))", [
         () => {},
       );
     const state = await op;
-    if(fresh)commits.inc({ action: c.action });
+    if (fresh) commits.inc({ action: c.action });
 
     return state;
   }

@@ -1,31 +1,22 @@
-const rows = require("../data/nights.json");
-const { probability } = require("../dist/sky");
-const train = rows.filter((r) => r.night <= 90),
-  test = rows.filter((r) => r.night > 90);
-const mean = (a) => a.reduce((n, v) => n + v, 0) / a.length;
-const constant = mean(train.map((s) => s.usable));
-function summary(predict) {
-  const bins = Array.from({ length: 5 }, () => []);
-  const obs = test.map((row) => {
-    const p = predict(row);
-    bins[Math.min(4, Math.floor(p * 5))].push({ p, y: row.usable });
-    return (p - row.usable) ** 2;
-  });
-  return {
-    n: obs.length,
-    brier: mean(obs),
-    bands: bins.map((b, i) => ({
+const rows = require("../data/calibration.json");
+const avg = (a, f) =>
+  a.length ? a.reduce((s, r) => s + f(r), 0) / a.length : null;
+const result = {};
+for (const k of ["logit", "constant", "table"]) {
+  function summary(a) {
+    return {
+      n: a.length,
+      predicted: avg(a, (r) => r[k]),
+      observed: avg(a, (r) => r.y),
+      brier: avg(a, (r) => (r[k] - r.y) ** 2),
+    };
+  }
+  result[k] = {
+    ...summary(rows),
+    bands: Array.from({ length: 5 }, (_, i) => ({
       lower: i / 5,
-      n: b.length,
-      predicted: mean(b.map((s) => s.p)),
-      observed: mean(b.map((s) => s.y)),
+      ...summary(rows.filter((r) => Math.min(4, Math.floor(5 * r[k])) === i)),
     })),
   };
 }
-console.log(
-  JSON.stringify(
-    { constant: summary(() => constant), logit: summary(probability) },
-    null,
-    2,
-  ),
-);
+console.log(JSON.stringify(result, null, 2));

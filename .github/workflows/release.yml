@@ -10,11 +10,32 @@ jobs:
       - uses: actions/setup-node@v4
         with: {node-version: 22, cache: npm}
       - run: npm ci
+      - run: npm audit --json > audit.json || npm audit --omit=dev --audit-level=critical
       - run: npm run check
       - run: npm run build && npm test
       - run: node scripts/setup.cjs && docker build -t umbra:local . && docker compose up --no-build -d --wait
       - run: BASE_URL=http://127.0.0.1:8080 node --env-file=.env scripts/rehearsal.cjs
+      - run: BASE_URL=http://127.0.0.1:8080 node --env-file=.env scripts/integration.cjs
+      - run: BASE_URL=http://127.0.0.1:8080 CHROME=/usr/bin/google-chrome node --env-file=.env scripts/browser.cjs
       - run: BASE_URL=http://127.0.0.1:8080 node --env-file=.env scripts/load.cjs
+      - uses: aquasecurity/trivy-action@0.33.1
+        with:
+          image-ref: umbra:local
+          format: json
+          output: scan.json
+          exit-code: "1"
+          severity: CRITICAL
+      - run: docker save umbra:local -o image.tar
+      - uses: actions/upload-artifact@v4
+        with: {name: verified, path: image.tar, retention-days: 1}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: checks
+          path: |
+            audit.json
+            load.json
+            scan.json
       - if: always()
         run: docker compose down
   publish:
@@ -31,15 +52,32 @@ jobs:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/download-artifact@v4
+        with: {name: verified}
       - id: image
         run: |
           repo="ghcr.io/${GITHUB_REPOSITORY,,}"
-          docker build -t "$repo:$GITHUB_SHA" .
+          docker load -i image.tar
+          docker tag umbra:local "$repo:$GITHUB_SHA"
           docker push "$repo:$GITHUB_SHA"
           echo "ref=$(docker inspect --format='{{index .RepoDigests 0}}' "$repo:$GITHUB_SHA")" >> "$GITHUB_OUTPUT"
-  deploy:
+  stage:
     if: vars.ENABLE_RELEASE == 'yes'
     needs: publish
+    runs-on: [self-hosted, umbra-stage]
+    environment: staging
+    concurrency: umbra-release
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - run: bash ops/release.sh
+        env:
+          IMAGE: ${{ needs.publish.outputs.image }}
+          RELEASE_DIR: ${{ vars.RELEASE_DIR }}
+  deploy:
+    if: vars.ENABLE_RELEASE == 'yes'
+    needs: [publish, stage]
     runs-on: [self-hosted, umbra]
     environment: observatory
     concurrency: umbra-release

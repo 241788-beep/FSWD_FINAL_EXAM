@@ -1,0 +1,93 @@
+{"ok":true,"node":"east","release":"umbra-2.0"}meridian 1 Draft 
+meridian 2 Live 
+meridian 3 Live Bannu
+meridian 4 Live Dadu
+meridian 5 Live Gul
+meridian 6 Live Jhelum
+meridian 7 Live Kaghan
+meridian 8 Live Gul
+meridian 9 Sealed 
+{
+  id: 'trial-1798705210534',
+  phase: 'Sealed',
+  entries: 8,
+  sites: [ 'Bannu', 'Chitral', 'Dadu', 'Jhelum', 'Kaghan' ]
+}
+Race [ [ 'east', 201 ], [ 'west', 409 ] ]
+read east 5.403891999999985
+read west 7.2575990000000274
+PASS authentication, authorization, payload, replay, history and key conflict
+PASS unrelated lock and bounded contention
+Index Scan using history_cv on history  (cost=0.42..8.44 rows=1 width=254) (actual time=0.023..0.024 rows=1.00 loops=1)
+  Index Cond: ((campaign = 'c456'::text) AND (version = 14))
+  Index Searches: 1
+  Buffers: local read=4
+Planning:
+  Buffers: shared hit=24, local read=1
+Planning Time: 0.103 ms
+Execution Time: 0.036 ms
+umbra_cache_reads_total{result="miss"} 4
+umbra_cache_reads_total{result="hit"} 1
+umbra_cache_reads_total{result="hit"} 2
+{
+  cpu: 'AMD EPYC 9V74 80-Core Processor',
+  cores: 9,
+  ramGB: 10.451402752,
+  seconds: 0.572466727,
+  rps: 1746.8264142450325,
+  readP50: 6.8884669999999915,
+  readP95: 20.4744179999999,
+  recorded: 125,
+  failed: 0,
+  replicas: { east: 500, west: 500 }
+}
+08:20:13.244
+{
+  cpu: 'AMD EPYC 9V74 80-Core Processor',
+  cores: 9,
+  ramGB: 10.451402752,
+  seconds: 0.650318284,
+  rps: 1537.7085722535212,
+  readP50: 11.233506000000034,
+  readP95: 15.955499000000032,
+  recorded: 125,
+  failed: 0,
+  replicas: { west: 113, east: 887 }
+}
+08:20:15.956
+{"ok":true,"node":"west","release":"umbra-2.0"}{
+  "campaign": "meridian",
+  "version": 9,
+  "phase": "Sealed",
+  "verdict": "H4",
+  "posterior": [
+    {
+      "id": "H4",
+      "p": 0.9982154691919074
+    },
+    {
+      "id": "H5",
+      "p": 0.0015265934230644128
+    },
+    {
+      "id": "H1",
+      "p": 0.00022677266347928698
+    },
+    {
+      "id": "H3",
+      "p": 0.00002619800962608998
+    },
+    {
+      "id": "H7",
+      "p": 0.0000027064321951604903
+    },
+    {
+      "id": "H2",
+      "p": 0.000002260260575755072
+    },
+    {
+      "id": "H6",
+      "p": 1.9151809732560673e-11
+    }
+  ]
+}
